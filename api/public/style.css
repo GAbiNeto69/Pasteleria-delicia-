@@ -1,0 +1,403 @@
+@font-face {
+  font-family: Fraunces;
+  src: url(title.woff2);
+}
+@font-face {
+  font-family: DM;
+  src: url(body.woff2);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fffcf7;
+  color: #38211e;
+  font: 15px DM;
+  --wine: #922940;
+}
+nav,
+main,
+.hero {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+header {
+  background: #fffcf7;
+  border-bottom: 1px solid #eee4dd;
+}
+nav,
+.row,
+button,
+.tabs,
+.logo,
+label,
+.line,
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+nav {
+  height: 82px;
+  gap: 24px;
+}
+.logo,
+h1,
+h2,
+h3 {
+  font: normal 34px Fraunces;
+  letter-spacing: -1px;
+  margin: 0;
+}
+.logo {
+  text-decoration: none;
+  color: var(--wine);
+  margin-right: 4%;
+}
+.logo svg {
+  height: 34px;
+  width: 34px;
+  transform: rotate(-10deg);
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 40px;
+  font-weight: bold;
+}
+button:hover {
+  background: #f3e6de;
+}
+button:disabled {
+  opacity: 0.5;
+}
+svg {
+  width: 19px;
+  height: 19px;
+  vertical-align: middle;
+}
+.account {
+  margin-left: auto;
+}
+.solid,
+.round,
+.tabs .selected {
+  color: white;
+  background: var(--wine);
+  padding: 13px 21px;
+}
+.solid:hover,
+.round:hover {
+  background: #6b1931;
+}
+.active,
+strong,
+b,
+small,
+[role="alert"] {
+  color: var(--wine);
+}
+.hero {
+  margin: 30px auto 40px;
+  border-radius: 26px;
+  padding: 40px 5%;
+  background:
+    linear-gradient(90deg, #f4dfc8 0% 36%, transparent 62%),
+    url(1578985545062-69928b1d9587.jpg) right 50%/61% auto no-repeat,
+    #f4dfc8;
+}
+small {
+  font: bold 12px DM;
+  letter-spacing: 2px;
+}
+h1 {
+  font-size: clamp(46px, 5.2vw, 72px);
+  line-height: 0.98;
+  margin: 17px 0;
+  letter-spacing: -3px;
+}
+.hero p {
+  margin: 0 0 24px;
+}
+.row {
+  justify-content: space-between;
+}
+label,
+form input {
+  border: 1px solid #e8ddd4;
+  border-radius: 40px;
+  padding: 12px 17px;
+  background: white;
+}
+input:focus {
+  outline: 2px solid #d79996;
+}
+.tabs {
+  margin: 20px 0 24px;
+  flex-wrap: wrap;
+}
+.tabs button,
+.tabs .selected {
+  padding: 10px 19px;
+  font-size: 14px;
+  border: 1px solid #ebdfd9;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 21px;
+  margin-bottom: 50px;
+}
+article {
+  background: white;
+  border: 1px solid #f0e6df;
+  border-radius: 21px;
+  overflow: hidden;
+}
+.pic {
+  position: relative;
+}
+.pic img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.26;
+  object-fit: cover;
+}
+.pic button {
+  position: absolute;
+  right: 13px;
+  top: 13px;
+  color: var(--wine);
+  background: white;
+}
+.info {
+  padding: 19px;
+}
+h3 {
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+.info p {
+  color: #796460;
+  min-height: 42px;
+  margin: 7px 0 14px;
+  font-size: 14px;
+}
+strong {
+  font-size: 18px;
+}
+.round {
+  padding: 10px;
+}
+.step {
+  background: #f9efec;
+  border-radius: 30px;
+  gap: 0;
+}
+.shade {
+  position: fixed;
+  inset: 0;
+  background: #30151d69;
+  display: flex;
+  justify-content: flex-end;
+  z-index: 2;
+}
+aside {
+  background: #fffcf7;
+  padding: 32px;
+  width: min(440px, 100%);
+  overflow: auto;
+}
+aside > .row {
+  margin-bottom: 26px;
+}
+form {
+  display: grid;
+  gap: 18px;
+}
+aside section,
+.line {
+  border-top: 1px solid #eee0d9;
+  padding: 15px 0;
+}
+.line img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.line .step {
+  margin-left: auto;
+}
+aside h3 {
+  margin: 12px 0;
+}
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  nav {
+    gap: 5px;
+  }
+  .hero {
+    background-size:
+      100% 100%,
+      auto 100%;
+    background-position:
+      center,
+      right -60px center;
+  }
+  .hero p {
+    max-width: 42%;
+  }
+}
+@media (max-width: 650px) {
+  nav {
+    height: 68px;
+    font-size: 13px;
+  }
+  .logo {
+    font-size: 25px;
+    gap: 4px;
+    margin-right: auto;
+  }
+  .logo svg {
+    width: 24px;
+  }
+  .active,
+  nav span {
+    display: none;
+  }
+  .account {
+    margin: 0;
+  }
+  nav button,
+  nav .solid {
+    padding: 9px;
+  }
+  .hero {
+    padding: 26px 18px;
+    margin: 16px auto 26px;
+    border-radius: 18px;
+    background-image:
+      linear-gradient(90deg, #f4dfc8 6%, #f4dfc8eb 34%, transparent 74%),
+      url(1578985545062-69928b1d9587.jpg);
+    background-position:
+      center,
+      right -96px center;
+    background-size:
+      100% 100%,
+      auto 100%;
+  }
+  small {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .hero p {
+    font-size: 13px;
+    max-width: 49%;
+  }
+  h1 {
+    font-size: 39px;
+    letter-spacing: -1.6px;
+  }
+  .solid {
+    font-size: 13px;
+    padding: 12px 15px;
+  }
+  main > .row {
+    display: grid;
+  }
+  h2 {
+    font-size: 27px;
+  }
+  label {
+    padding: 10px 14px;
+    width: 92vw;
+  }
+  label input {
+    width: 90%;
+  }
+  .tabs {
+    gap: 5px;
+    margin: 14px 0;
+  }
+  .tabs button,
+  .tabs .selected {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+  .tabs svg {
+    display: none;
+  }
+  .grid {
+    gap: 10px;
+  }
+  .info {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+  }
+  .info h3 {
+    font-size: 17px;
+  }
+  .info p {
+    font-size: 12px;
+    flex: 1;
+  }
+  .info .row {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  strong {
+    font-size: 14px;
+  }
+  .round,
+  .pic button {
+    padding: 7px;
+  }
+  .pic button {
+    right: 7px;
+    top: 7px;
+  }
+  .pic svg {
+    width: 15px;
+    height: 15px;
+  }
+  .pic img {
+    aspect-ratio: 1;
+  }
+}
+.stats {
+  background: #f7e6d9;
+  border-radius: 20px;
+  padding: 22px;
+  margin: 10px 0 22px;
+}
+@media (max-width: 430px) {
+  nav {
+    gap: 0;
+  }
+  nav button {
+    padding: 6px;
+  }
+  .logo {
+    font-size: 22px;
+  }
+}

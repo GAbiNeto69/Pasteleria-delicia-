@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "Delicia",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Salud",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/salud",
+        "header": []
+      }
+    },
+    {
+      "name": "Catálogo",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/productos",
+        "header": []
+      }
+    },
+    {
+      "name": "Sin sesión · 401",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/pedidos",
+        "header": []
+      }
+    },
+    {
+      "name": "Ingresar",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"correo\": \"admin@delicia.pe\", \"password\": \"Delicia123!\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) pm.collectionVariables.set(\"token\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bandeja",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/pedidos",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Producción",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/produccion/ordenes",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Indicadores",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/kpis",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    }
+  ]
+}
